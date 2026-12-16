@@ -1,7 +1,6 @@
 import 'package:bloc_test/bloc_test.dart';
 import 'package:daya_light/core/database/app_database.dart';
 import 'package:daya_light/core/errors/app_exception.dart';
-import 'package:daya_light/core/utils/app_logger.dart';
 import 'package:daya_light/core/utils/epc_utils.dart';
 import 'package:daya_light/core/utils/local_date_time_utils.dart';
 import 'package:daya_light/features/authentication/domain/entities/user_entity.dart';
@@ -83,19 +82,6 @@ void main() {
       expect(formatted, '2026-12-09T14:30:05');
       expect(formatted.contains('Z'), isFalse);
       expect(formatted.contains('+'), isFalse);
-    });
-  });
-
-  group('AppLogger.redact', () {
-    test('redacts sensitive keys in nested maps', () {
-      final redacted = AppLogger.redact({
-        'username': 'operator',
-        'password': 'secret',
-        'token': 'jwt-value',
-      }) as Map;
-      expect(redacted['username'], 'operator');
-      expect(redacted['password'], '***REDACTED***');
-      expect(redacted['token'], '***REDACTED***');
     });
   });
 

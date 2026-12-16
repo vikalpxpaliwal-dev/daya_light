@@ -45,29 +45,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return BlocProvider.value(
       value: _dashboardCubit,
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Daya Light'),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.search_rounded),
-              tooltip: 'Search Inventory',
-              onPressed: () => context.push(AppRoutes.inventory),
-            ),
-            IconButton(
-              icon: const Icon(Icons.settings_outlined),
-              tooltip: 'Settings',
-              onPressed: () => context.push(AppRoutes.settings),
-            ),
-          ],
-        ),
-        body: RefreshIndicator(
-          onRefresh: _dashboardCubit.load,
-          child: BlocBuilder<AuthCubit, AuthState>(
-            builder: (context, authState) {
-              final user =
-                  authState is AuthAuthenticated ? authState.user : null;
+        body: SafeArea(
+          child: Column(
+            children: [
+              _DashboardHeader(
+                onSearchTap: () => context.push(AppRoutes.inventory),
+                onSettingsTap: () => context.push(AppRoutes.settings),
+              ),
+              const Divider(height: 1),
+              Expanded(
+                child: RefreshIndicator(
+                  onRefresh: _dashboardCubit.load,
+                  child: BlocBuilder<AuthCubit, AuthState>(
+                    builder: (context, authState) {
+                      final user =
+                          authState is AuthAuthenticated ? authState.user : null;
 
-              return ListView(
+                      return ListView(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 children: [
                   // Welcome header
@@ -319,8 +313,93 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ],
               );
             },
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _DashboardHeader extends StatelessWidget {
+  const _DashboardHeader({
+    required this.onSettingsTap,
+    required this.onSearchTap,
+  });
+
+  final VoidCallback onSettingsTap;
+  final VoidCallback onSearchTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: AppColors.surface,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: AppSpacing.md,
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.asset(
+              'assets/images/virtualsphere_logo.jpg',
+              width: 52,
+              height: 52,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Daya Light',
+                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                const SizedBox(height: 2),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      onPressed: onSettingsTap,
+                      icon: const Icon(Icons.settings_outlined),
+                      tooltip: 'Settings',
+                      visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(
+                        minWidth: 36,
+                        minHeight: 36,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    IconButton(
+                      onPressed: onSearchTap,
+                      icon: const Icon(Icons.search_rounded),
+                      tooltip: 'Search Inventory',
+                      visualDensity: VisualDensity.compact,
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(
+                        minWidth: 36,
+                        minHeight: 36,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
