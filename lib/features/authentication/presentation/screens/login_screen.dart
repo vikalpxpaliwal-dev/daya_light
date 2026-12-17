@@ -72,7 +72,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(18),
                             child: Image.asset(
-                              'assets/images/virtualsphere_logo.jpg',
+                              'assets/images/virtualsphere_logo.png',
                               width: 72,
                               height: 72,
                               fit: BoxFit.cover,

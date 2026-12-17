@@ -52,7 +52,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 onSearchTap: () => context.push(AppRoutes.inventory),
                 onSettingsTap: () => context.push(AppRoutes.settings),
               ),
-              const Divider(height: 1),
               Expanded(
                 child: RefreshIndicator(
                   onRefresh: _dashboardCubit.load,
@@ -335,22 +334,35 @@ class _DashboardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: AppColors.surface,
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.lg,
+        AppSpacing.xs,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Image.asset(
-              'assets/images/virtualsphere_logo.jpg',
-              width: 52,
-              height: 52,
-              fit: BoxFit.cover,
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.08),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.asset(
+                'assets/images/virtualsphere_logo.png',
+                width: 48,
+                height: 48,
+                fit: BoxFit.cover,
+              ),
             ),
           ),
           const SizedBox(width: AppSpacing.md),
@@ -361,38 +373,28 @@ class _DashboardHeader extends StatelessWidget {
               children: [
                 Text(
                   'Daya Light',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontSize: 20,
                         fontWeight: FontWeight.w800,
+                        letterSpacing: -0.3,
                       ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 6),
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(
-                      onPressed: onSettingsTap,
-                      icon: const Icon(Icons.settings_outlined),
+                    _HeaderIconButton(
+                      icon: Icons.settings_outlined,
                       tooltip: 'Settings',
-                      visualDensity: VisualDensity.compact,
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(
-                        minWidth: 36,
-                        minHeight: 36,
-                      ),
+                      onTap: onSettingsTap,
                     ),
-                    const SizedBox(width: 4),
-                    IconButton(
-                      onPressed: onSearchTap,
-                      icon: const Icon(Icons.search_rounded),
+                    const SizedBox(width: AppSpacing.sm),
+                    _HeaderIconButton(
+                      icon: Icons.search_rounded,
                       tooltip: 'Search Inventory',
-                      visualDensity: VisualDensity.compact,
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(
-                        minWidth: 36,
-                        minHeight: 36,
-                      ),
+                      onTap: onSearchTap,
                     ),
                   ],
                 ),
@@ -400,6 +402,46 @@ class _DashboardHeader extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _HeaderIconButton extends StatelessWidget {
+  const _HeaderIconButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(10),
+          child: Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Icon(
+              icon,
+              size: 19,
+              color: AppColors.textPrimary,
+            ),
+          ),
+        ),
       ),
     );
   }

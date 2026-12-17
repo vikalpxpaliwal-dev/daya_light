@@ -24,12 +24,6 @@ class AuthCubit extends Cubit<AuthState> {
       }
       final user = await _authRepository.fetchCurrentUser();
       emit(AuthAuthenticated(user));
-    } on UnauthorizedException catch (e) {
-      await _authRepository.logout();
-      emit(AuthUnauthenticated(message: e.message));
-    } on AppException catch (e) {
-      await _authRepository.logout();
-      emit(AuthUnauthenticated(message: e.message));
     } catch (_) {
       await _authRepository.logout();
       emit(const AuthUnauthenticated());
@@ -57,10 +51,13 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> handleSessionExpired() async {
     if (state is AuthUnauthenticated) return;
+    final wasAuthenticated = state is AuthAuthenticated;
     await _authRepository.logout();
     emit(
-      const AuthUnauthenticated(
-        message: 'Your session expired. Please sign in again.',
+      AuthUnauthenticated(
+        message: wasAuthenticated
+            ? 'Your session has timed out. Please sign in again.'
+            : null,
       ),
     );
   }
