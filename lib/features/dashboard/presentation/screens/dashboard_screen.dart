@@ -343,63 +343,52 @@ class _DashboardHeader extends StatelessWidget {
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.08),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerLeft,
               child: Image.asset(
                 'assets/images/virtualsphere_logo.png',
-                width: 48,
-                height: 48,
-                fit: BoxFit.cover,
+                height: 54,
+                fit: BoxFit.contain,
+                alignment: Alignment.centerLeft,
               ),
             ),
           ),
           const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'Daya Light',
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.3,
-                      ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 6),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _HeaderIconButton(
-                      icon: Icons.settings_outlined,
-                      tooltip: 'Settings',
-                      onTap: onSettingsTap,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Daya Light',
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontSize: 21,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.3,
                     ),
-                    const SizedBox(width: AppSpacing.sm),
-                    _HeaderIconButton(
-                      icon: Icons.search_rounded,
-                      tooltip: 'Search Inventory',
-                      onTap: onSearchTap,
-                    ),
-                  ],
-                ),
-              ],
-            ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              const SizedBox(height: 6),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _HeaderIconButton(
+                    icon: Icons.settings_outlined,
+                    tooltip: 'Settings',
+                    onTap: onSettingsTap,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  _HeaderIconButton(
+                    icon: Icons.search_rounded,
+                    tooltip: 'Search Inventory',
+                    onTap: onSearchTap,
+                  ),
+                ],
+              ),
+            ],
           ),
         ],
       ),

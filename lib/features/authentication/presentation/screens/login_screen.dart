@@ -69,14 +69,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Center(
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(18),
-                            child: Image.asset(
-                              'assets/images/virtualsphere_logo.png',
-                              width: 72,
-                              height: 72,
-                              fit: BoxFit.cover,
-                            ),
+                          child: Image.asset(
+                            'assets/images/virtualsphere_logo.png',
+                            height: 76,
+                            fit: BoxFit.contain,
                           ),
                         ),
                         const SizedBox(height: AppSpacing.lg),
