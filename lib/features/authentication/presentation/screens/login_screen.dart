@@ -68,20 +68,25 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        Text(
+                          AppConstants.appName,
+                          style: textTheme.headlineLarge?.copyWith(
+                            fontSize: 32,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.primary,
+                            letterSpacing: -0.5,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: AppSpacing.md),
                         Center(
                           child: Image.asset(
                             'assets/images/virtualsphere_logo.png',
-                            height: 76,
+                            height: 44,
                             fit: BoxFit.contain,
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.lg),
-                        Text(
-                          AppConstants.appName,
-                          style: textTheme.headlineMedium,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
+                        const SizedBox(height: AppSpacing.md),
                         Text(
                           'Sign in with your operator account',
                           style: textTheme.bodyMedium,
