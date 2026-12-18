@@ -345,12 +345,12 @@ class _DashboardHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(
+          Flexible(
             child: Align(
               alignment: Alignment.centerLeft,
               child: Image.asset(
                 'assets/images/virtualsphere_logo.png',
-                height: 54,
+                height: 36,
                 fit: BoxFit.contain,
                 alignment: Alignment.centerLeft,
               ),
@@ -363,10 +363,12 @@ class _DashboardHeader extends StatelessWidget {
             children: [
               Text(
                 'Daya Light',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontSize: 21,
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontSize: 28,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: -0.3,
+                      color: AppColors.primary,
+                      letterSpacing: -0.5,
+                      height: 1.1,
                     ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
